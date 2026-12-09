@@ -32,6 +32,14 @@ export async function updateTask(req, res, next) {
     if (!mongoose.isValidObjectId(req.params.id)) {
       return res.status(400).json({ success: false, message: "Invalid task ID" });
     }
+    const bodyErrors = validateTask(req.body);
+    if (bodyErrors.body) {
+      return res.status(400).json({
+        success: false,
+        message: "Please correct the task details",
+        errors: { body: bodyErrors.body }
+      });
+    }
     const task = await Task.findById(req.params.id);
     if (!task) return res.status(404).json({ success: false, message: "Task not found" });
 

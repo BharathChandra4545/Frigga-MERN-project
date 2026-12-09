@@ -1,5 +1,9 @@
 export function validateTask(data = {}) {
   const errors = {};
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    errors.body = "Task details must be a JSON object";
+    return errors;
+  }
   if (typeof data.title !== "string" || !data.title.trim()) {
     errors.title = "Task title is required";
   } else if (data.title.trim().length > 100) {
